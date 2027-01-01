@@ -355,6 +355,8 @@ def _compact_symptom_history_entries(entries: Any) -> Any:
         "symptom_data",
         "bleeding_strength",
         "intercourse",
+        "sex_type",
+        "orgasm",
         "basal_temp",
         "pain",
         "pain_intensity",

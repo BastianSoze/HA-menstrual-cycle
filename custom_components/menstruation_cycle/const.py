@@ -617,6 +617,12 @@ SYMPTOM_BLEEDING_STRENGTH = "bleeding_strength"
 SYMPTOM_SPOTTING = "spotting"
 SYMPTOM_DISCHARGE = "discharge"
 SYMPTOM_INTERCOURSE = "intercourse"
+# Kind(s) of sex on that day, several possible. Separate from "intercourse", which stays the protected/unprotected
+# choice the conception estimate uses. Adults only: see sex_type_allowed() in model.py.
+SYMPTOM_SEX_TYPE = "sex_type"
+# Who had an orgasm: the person of the profile, the partner, or both together. Adults only, like sex_type.
+SYMPTOM_ORGASM = "orgasm"
+SEX_TYPE_MIN_AGE = 18
 SYMPTOM_PAIN = "pain"
 # Pain strength of the day, whole number 0-10 (one value per day, optional next to the pain types).
 SYMPTOM_PAIN_INTENSITY = "pain_intensity"
@@ -831,6 +837,8 @@ SYMPTOM_OPTIONS = {
     SYMPTOM_SPOTTING: ["red", "brown"],
     SYMPTOM_DISCHARGE: ["reddish", "brown", "white", "clear", "other"],
     SYMPTOM_INTERCOURSE: ["protected", "unprotected"],
+    SYMPTOM_SEX_TYPE: ["vaginal", "oral", "anal"],
+    SYMPTOM_ORGASM: ["orgasm_partner", "orgasm_self", "orgasm_together"],
     SYMPTOM_PAIN: ["mittelschmerz", "cramps", "tender_breasts", "headache", "migraine", "lower_back", "vulva"],
     SYMPTOM_HYGIENE: ["pad", "liner", "tampon", "cup", "period_underwear"],
     SYMPTOM_TEST: ["positive_ovulation", "negative_ovulation", "positive_pregnancy", "negative_pregnancy"],

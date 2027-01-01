@@ -277,6 +277,8 @@ from .const import (
     SYMPTOM_NOTE,
     SYMPTOM_NOTE_MAX_LENGTH,
     SYMPTOM_OPTIONS,
+    SYMPTOM_ORGASM,
+    SYMPTOM_SEX_TYPE,
     ICS_HORIZON_MONTHS_DEFAULT,
     ICS_TOKEN_KEY,
     ICS_TOKEN_CREATED_AT_KEY,
@@ -6003,6 +6005,14 @@ async def _async_handle_add_symptom(hass: HomeAssistant, call: ServiceCall, *, s
     )
     basal_temp_celsius: float | None = None
 
+    adult_field = next((key for key in (SYMPTOM_SEX_TYPE, SYMPTOM_ORGASM) if symptom_data.get(key)), None)
+    if adult_field:
+        from .model import sex_type_allowed
+
+        birth_date = entry_for_unit.data.get(CONF_BIRTH_DATE) if entry_for_unit else None
+        if not sex_type_allowed(getattr(runtime, "onboarding_stage", None), birth_date, dt_util.now().date()):
+            raise HomeAssistantError(f"Symptom field '{adult_field}' is only available for adult profiles.")
+
     for key, value in symptom_data.items():
         if key not in valid_fields:
             raise HomeAssistantError(
@@ -6079,7 +6089,9 @@ async def _async_handle_add_symptom(hass: HomeAssistant, call: ServiceCall, *, s
             raise HomeAssistantError(f"Symptom field '{SYMPTOM_CLOT_SIZE}' can only be set when '{SYMPTOM_CLOTS}' is 'yes'.")
 
     was_pill = existing is not None and existing.get(SYMPTOM_CONTRACEPTION_METHOD) == CONTRACEPTION_METHOD_PILL
-    was_unprotected = existing is not None and _is_unprotected(existing.get(SYMPTOM_INTERCOURSE))
+    from .model import only_oral_sex
+
+    was_unprotected = existing is not None and _is_unprotected(existing.get(SYMPTOM_INTERCOURSE)) and not only_oral_sex(existing)
     lh_cycle = _lh_cycle_bounds(runtime.history, date_iso)
     lh_was_open = lh_cycle is not None and first_positive_lh_day(runtime.symptom_history, *lh_cycle) is None
     if existing:
@@ -6109,7 +6121,10 @@ async def _async_handle_add_symptom(hass: HomeAssistant, call: ServiceCall, *, s
     elif "bleeding_strength" in next_symptom_data:
         _log_bleeding_in_history(runtime, date_iso)
 
-    if save and entry_for_unit is not None and not was_unprotected and _is_unprotected(next_symptom_data.get(SYMPTOM_INTERCOURSE)):
+    # The stored day counts: the kind of sex and the protection can be logged one after the other.
+    saved_day = next((item for item in runtime.symptom_history if item.get("date") == date_iso), None) or {}
+    now_unprotected = _is_unprotected(saved_day.get(SYMPTOM_INTERCOURSE)) and not only_oral_sex(saved_day)
+    if save and entry_for_unit is not None and not was_unprotected and now_unprotected:
         await _async_send_unprotected_hint(hass, entry_for_unit, runtime, date_iso)
 
     if save:

@@ -128,9 +128,11 @@ class MenstruationCycleHeatmapCard extends HTMLElement {
 
   _loadTranslations() {
     const lang = this._lang();
-    if (_mcHeatmapCardI18n.cache[lang] || _mcHeatmapCardI18n.loading[lang]) return;
+    // Another card may have started the load already: wait for it too, or this card keeps its English first render.
+    if (_mcHeatmapCardI18n.cache[lang] || this._i18nWaiting === lang) return;
     if (typeof _mcHeatmapCardI18n.load !== 'function') return;
-    _mcHeatmapCardI18n.load(lang).then(() => this._render()).catch(() => {});
+    this._i18nWaiting = lang;
+    _mcHeatmapCardI18n.load(lang).then(() => { this._lastRenderKey = null; this._render(); }).catch(() => {});
   }
 
   _lang() {
@@ -1053,9 +1055,11 @@ class MenstruationCycleHeatmapCardEditor extends HTMLElement {
 
   _loadTranslations() {
     const lang = this._lang();
-    if (_mcHeatmapCardI18n.cache[lang] || _mcHeatmapCardI18n.loading[lang]) return;
+    // Another card may have started the load already: wait for it too, or this card keeps its English first render.
+    if (_mcHeatmapCardI18n.cache[lang] || this._i18nWaiting === lang) return;
     if (typeof _mcHeatmapCardI18n.load !== 'function') return;
-    _mcHeatmapCardI18n.load(lang).then(() => this._render()).catch(() => {});
+    this._i18nWaiting = lang;
+    _mcHeatmapCardI18n.load(lang).then(() => { this._lastRenderKey = null; this._render(); }).catch(() => {});
   }
 
   _lang() {

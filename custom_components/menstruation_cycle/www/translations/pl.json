@@ -1595,5 +1595,20 @@
   "dashboard_po_progesterone": "Progesteron",
   "dashboard_po_lh_surge": "Wyrzut LH",
   "dashboard_po_lh_surge_ovulation": "Wyrzut LH (owulacja)",
-  "dashboard_po_curve_note": "Kształt krzywej jest typowy (to nie zmierzone poziomy hormonów); oś czasu opiera się na Twoich rzeczywistych danych cyklu."
+  "dashboard_po_curve_note": "Kształt krzywej jest typowy (to nie zmierzone poziomy hormonów); oś czasu opiera się na Twoich rzeczywistych danych cyklu.",
+  "cat_sex_type": "Rodzaj seksu",
+  "opt_vaginal": "Waginalny",
+  "opt_oral": "Oralny",
+  "opt_anal": "Analny",
+  "intimacy_title": "Życie intymne",
+  "intimacy_days": "Dni z seksem",
+  "intimacy_per_month": "Śr. na miesiąc",
+  "intimacy_types": "Według rodzaju",
+  "intimacy_protection": "Zabezpieczenie",
+  "intimacy_by_month": "Według miesięcy",
+  "intimacy_no_data": "W tym okresie nie zapisano współżycia.",
+  "cat_orgasm": "Orgazm",
+  "opt_orgasm_partner": "Partner",
+  "opt_orgasm_self": "Ja",
+  "opt_orgasm_together": "Razem"
 }

@@ -761,9 +761,11 @@ class MenstruationStatisticsCard extends HTMLElement {
 
   _loadTranslations() {
     const lang = this._lang();
-    if (_mcStatisticsCardI18n.cache[lang] || _mcStatisticsCardI18n.loading[lang]) return;
+    // Another card may have started the load already: wait for it too, or this card keeps its English first render.
+    if (_mcStatisticsCardI18n.cache[lang] || this._i18nWaiting === lang) return;
     if (typeof _mcStatisticsCardI18n.load !== 'function') return;
-    _mcStatisticsCardI18n.load(lang).then(() => this._render()).catch(() => {});
+    this._i18nWaiting = lang;
+    _mcStatisticsCardI18n.load(lang).then(() => { this._lastRenderKey = null; this._render(); }).catch(() => {});
   }
 
   // The export language the person picked; a UI language without a report translation exports in English.
@@ -799,6 +801,23 @@ class MenstruationStatisticsCard extends HTMLElement {
         regularity: 'Regularity',
         top_symptoms: 'Top Symptoms',
         pain_trend: 'Pain Days Trend',
+        cat_sex_type: 'Kind of sex',
+        opt_vaginal: 'Vaginal',
+        opt_oral: 'Oral',
+        opt_anal: 'Anal',
+        intimacy_title: 'Intimacy',
+        intimacy_days: 'Days with sex',
+        intimacy_per_month: 'Avg. per month',
+        intimacy_types: 'By kind',
+        intimacy_protection: 'Protection',
+        intimacy_by_month: 'By month',
+        intimacy_no_data: 'No sex logged in this period.',
+        cat_orgasm: 'Orgasm',
+        opt_orgasm_partner: 'Partner',
+        opt_orgasm_self: 'Me',
+        opt_orgasm_together: 'Together',
+        opt_protected: 'Protected',
+        opt_unprotected: 'Unprotected',
         avg: 'Avg',
         min: 'Min',
         max: 'Max',
@@ -1425,26 +1444,26 @@ class MenstruationStatisticsCard extends HTMLElement {
   _symLabel(key) {
     const lang = this._lang();
     const labels = {
-      'pain:cramps': { de: 'Krämpfe', en: 'Cramps' },
-      'pain:mittelschmerz': { de: 'Mittelschmerz', en: 'Mittelschmerz' },
-      'pain:tender_breasts': { de: 'Brustspannen', en: 'Tender breasts' },
-      'pain:headache': { de: 'Kopfschmerzen', en: 'Headache' },
-      'pain:migraine': { de: 'Migräne', en: 'Migraine' },
-      'pain:lower_back': { de: 'Rückenschmerzen', en: 'Lower back pain' },
-      'pain:vulva': { de: 'Vulvaschmerzen', en: 'Vulva pain' },
-      'spotting:red': { de: 'Schmierblutung (rot)', en: 'Spotting (red)' },
-      'spotting:brown': { de: 'Schmierblutung (braun)', en: 'Spotting (brown)' },
-      'hygiene:tampon': { de: 'Tampon', en: 'Tampon' },
-      'hygiene:pad': { de: 'Binde', en: 'Pad' },
-      'hygiene:cup': { de: 'Menstruationstasse', en: 'Cup' },
-      'hygiene:liner': { de: 'Slipeinlage', en: 'Liner' },
-      'hygiene:period_underwear': { de: 'Periodenunterwäsche', en: 'Period underwear' },
-      'intercourse:protected': { de: 'Geschützter GV', en: 'Protected intercourse' },
-      'intercourse:unprotected': { de: 'Ungeschützter GV', en: 'Unprotected intercourse' },
-      'cervical_mucus:keinen': { de: 'Kein Schleim', en: 'No mucus' },
-      'cervical_mucus:klebrig': { de: 'Klebrig', en: 'Sticky' },
-      'cervical_mucus:cremig': { de: 'Cremig', en: 'Creamy' },
-      'cervical_mucus:fadenziehend': { de: 'Fadenziehend', en: 'Stretchy' },
+      'pain:cramps': { de: 'Krämpfe', en: 'Cramps', pl: 'Skurcze' },
+      'pain:mittelschmerz': { de: 'Mittelschmerz', en: 'Mittelschmerz', pl: 'Ból owulacyjny' },
+      'pain:tender_breasts': { de: 'Brustspannen', en: 'Tender breasts', pl: 'Tkliwość piersi' },
+      'pain:headache': { de: 'Kopfschmerzen', en: 'Headache', pl: 'Ból głowy' },
+      'pain:migraine': { de: 'Migräne', en: 'Migraine', pl: 'Migrena' },
+      'pain:lower_back': { de: 'Rückenschmerzen', en: 'Lower back pain', pl: 'Ból krzyża' },
+      'pain:vulva': { de: 'Vulvaschmerzen', en: 'Vulva pain', pl: 'Ból sromu' },
+      'spotting:red': { de: 'Schmierblutung (rot)', en: 'Spotting (red)', pl: 'Plamienie (czerwone)' },
+      'spotting:brown': { de: 'Schmierblutung (braun)', en: 'Spotting (brown)', pl: 'Plamienie (brązowe)' },
+      'hygiene:tampon': { de: 'Tampon', en: 'Tampon', pl: 'Tampon' },
+      'hygiene:pad': { de: 'Binde', en: 'Pad', pl: 'Podpaska' },
+      'hygiene:cup': { de: 'Menstruationstasse', en: 'Cup', pl: 'Kubeczek menstruacyjny' },
+      'hygiene:liner': { de: 'Slipeinlage', en: 'Liner', pl: 'Wkładka higieniczna' },
+      'hygiene:period_underwear': { de: 'Periodenunterwäsche', en: 'Period underwear', pl: 'Majtki menstruacyjne' },
+      'intercourse:protected': { de: 'Geschützter GV', en: 'Protected intercourse', pl: 'Stosunek z zabezpieczeniem' },
+      'intercourse:unprotected': { de: 'Ungeschützter GV', en: 'Unprotected intercourse', pl: 'Stosunek bez zabezpieczenia' },
+      'cervical_mucus:keinen': { de: 'Kein Schleim', en: 'No mucus', pl: 'Brak śluzu' },
+      'cervical_mucus:klebrig': { de: 'Klebrig', en: 'Sticky', pl: 'Śluz szyjkowy: lepki' },
+      'cervical_mucus:cremig': { de: 'Cremig', en: 'Creamy', pl: 'Śluz szyjkowy: kremowy' },
+      'cervical_mucus:fadenziehend': { de: 'Fadenziehend', en: 'Stretchy', pl: 'Śluz szyjkowy: rozciągliwy' },
     };
     const entry = labels[key];
     if (entry) return entry[lang] || entry.en || key;
@@ -1454,12 +1473,12 @@ class MenstruationStatisticsCard extends HTMLElement {
   _bsLabel(key) {
     const lang = this._lang();
     const map = {
-      none: { de: 'Keine', en: 'None' },
-      keine: { de: 'Keine', en: 'None' },
-      light: { de: 'Leicht', en: 'Light' },
-      medium: { de: 'Normal', en: 'Medium' },
-      heavy: { de: 'Stark', en: 'Heavy' },
-      very_heavy: { de: 'Sehr stark', en: 'Very heavy' },
+      none: { de: 'Keine', en: 'None', pl: 'Brak' },
+      keine: { de: 'Keine', en: 'None', pl: 'Brak' },
+      light: { de: 'Leicht', en: 'Light', pl: 'Lekkie' },
+      medium: { de: 'Normal', en: 'Medium', pl: 'Średnie' },
+      heavy: { de: 'Stark', en: 'Heavy', pl: 'Obfite' },
+      very_heavy: { de: 'Sehr stark', en: 'Very heavy', pl: 'Bardzo obfite' },
     };
     const entry = map[key];
     if (entry) return entry[lang] || entry.en || key;
@@ -1584,6 +1603,75 @@ class MenstruationStatisticsCard extends HTMLElement {
     }).join('');
   }
 
+  // Days with sex in the selected period: a day counts once, however much is logged on it.
+  _computeIntimacy(attrs) {
+    const mf = window.MenstruationFunctions;
+    if (!attrs || !mf?.sexTypeAllowed?.(attrs)) return null;
+    const hidden = this._dashboardPrefsForProfile(attrs.profile || 'default')?.categoryVisibility || {};
+    const showTypes = hidden.sex_type !== false;
+    const showProtection = hidden.intercourse !== false;
+    const showOrgasm = hidden.orgasm !== false;
+    if (!showTypes && !showProtection && !showOrgasm) return null;
+    const stateObj = this._hass?.states?.[this._config?.entity];
+    // The sensor attribute only holds the latest entries, so the full list is needed here.
+    const full = stateObj && mf.attributesWithFullHistory
+      ? mf.attributesWithFullHistory(this._hass, stateObj, () => this._render(), 365, true)
+      : attrs;
+    const key = (day) => `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
+    const today = new Date();
+    const from = key(new Date(today.getFullYear(), today.getMonth(), today.getDate() - this._daysBack));
+    const list = (value) => (Array.isArray(value) ? value : (value ? [value] : []));
+    const days = (Array.isArray(full.symptom_history) ? full.symptom_history : [])
+      .filter((e) => e?.date >= from && e.date <= key(today))
+      .map((e) => ({ date: e.date, types: showTypes ? list(e.sex_type) : [], protection: showProtection ? list(e.intercourse) : [], orgasm: showOrgasm ? list(e.orgasm) : [] }))
+      .filter((e) => e.types.length || e.protection.length || e.orgasm.length);
+    const count = (field, options) => options.map((option) => {
+      const n = days.filter((e) => e[field].includes(option)).length;
+      return { key: option, count: n, pct: days.length ? Math.round(n / days.length * 100) : 0 };
+    }).filter((item) => item.count);
+    const months = {};
+    days.forEach((e) => { const month = e.date.slice(0, 7); months[month] = (months[month] || 0) + 1; });
+    return {
+      days: days.length,
+      perMonth: Math.round(days.length / (this._daysBack / 30.44) * 10) / 10,
+      types: count('types', ['vaginal', 'oral', 'anal']),
+      protection: count('protection', ['protected', 'unprotected']),
+      orgasm: count('orgasm', ['orgasm_partner', 'orgasm_self', 'orgasm_together']),
+      months: Object.entries(months).sort(([a], [b]) => (a < b ? -1 : 1)).map(([month, n]) => ({ month, count: n })),
+    };
+  }
+
+  _renderIntimacy(attrs) {
+    const data = this._computeIntimacy(attrs);
+    if (!data) return '';
+    const esc = (s) => this._escHtml(String(s));
+    const bar = (label, width, value) => `
+      <div class="bar-row">
+        <span class="bar-label">${esc(label)}</span>
+        <div class="bar-outer"><div class="bar-fill" style="width:${Math.min(width, 100)}%"></div></div>
+        <span class="bar-pct">${esc(value)}</span>
+      </div>`;
+    const group = (title, rows) => (rows ? `<div class="section-meta">${esc(this._t(title))}</div>${rows}` : '');
+    const shares = (items) => items.map((i) => bar(`${this._t(`opt_${i.key}`)} (${i.count})`, i.pct, `${i.pct}%`)).join('');
+    const most = Math.max(1, ...data.months.map((m) => m.count));
+    const monthLabel = (month) => new Date(`${month}-15T12:00:00`).toLocaleDateString(this._lang(), { month: 'short', year: 'numeric' });
+    const body = data.days ? `
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-val">${data.days}</div><div class="stat-key">${esc(this._t('intimacy_days'))}</div></div>
+          <div class="stat-box"><div class="stat-val">${data.perMonth}</div><div class="stat-key">${esc(this._t('intimacy_per_month'))}</div></div>
+        </div>
+        ${group('intimacy_types', shares(data.types))}
+        ${group('intimacy_protection', shares(data.protection))}
+        ${group('cat_orgasm', shares(data.orgasm))}
+        ${group('intimacy_by_month', data.months.map((m) => bar(monthLabel(m.month), m.count / most * 100, m.count)).join(''))}`
+      : `<div class="no-data">${esc(this._t('intimacy_no_data'))}</div>`;
+    return `
+      <div class="section" data-section="intimacy">
+        <div class="section-header"><span class="section-icon">❤️</span><span>${esc(this._t('intimacy_title'))}</span></div>
+        ${body}
+      </div>`;
+  }
+
   _renderStatsTab(stats, attrs) {
     if (!stats) return `<div class="no-data">${this._t('no_cycle_data')}</div>`;
     const t = (k) => this._t(k);
@@ -1637,6 +1725,7 @@ class MenstruationStatisticsCard extends HTMLElement {
         <div class="section-header"><span class="section-icon">😣</span><span>${esc(t('pain_trend'))}</span></div>
         ${painHtml}
       </div>
+      ${this._renderIntimacy(attrs)}
       ${stats.anomalies && stats.anomalies.length > 0 ? `
       <div class="section">
         <div class="section-header"><span class="section-icon">🔔</span><span>${esc(t('anomalies_title'))}</span></div>

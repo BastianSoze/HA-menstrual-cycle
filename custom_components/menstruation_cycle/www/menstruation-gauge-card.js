@@ -111,9 +111,11 @@ class MenstruationGaugeCard extends HTMLElement {
 
   _loadTranslations() {
     const lang = this._lang();
-    if (_mcCycleCardI18n.cache[lang] || _mcCycleCardI18n.loading[lang]) return;
+    // Another card may have started the load already: wait for it too, or this card keeps its English first render.
+    if (_mcCycleCardI18n.cache[lang] || this._i18nWaiting === lang) return;
     if (typeof _mcCycleCardI18n.load !== 'function') return;
-    _mcCycleCardI18n.load(lang).then(() => this._render()).catch(() => {});
+    this._i18nWaiting = lang;
+    _mcCycleCardI18n.load(lang).then(() => { this._lastRenderKey = null; this._render(); }).catch(() => {});
   }
 
   _lang() {
@@ -713,11 +715,11 @@ class MenstruationGaugeCard extends HTMLElement {
     return configuredEntity || null;
   }
 
-  _symptomConfig(state, isPregnant = false) {
+  _symptomConfig(state, isPregnant = false, attrs = null) {
     // Delegates to the shared implementation in menstruation-functions.js —
     // this and menstruation-calendar-card.js previously each maintained their
     // own byte-identical copy of this config.
-    if (window.MenstruationFunctions) return window.MenstruationFunctions.getSymptomConfig(state, isPregnant);
+    if (window.MenstruationFunctions) return window.MenstruationFunctions.getSymptomConfig(state, isPregnant, attrs);
     console.warn('[menstruation-gauge-card] window.MenstruationFunctions is not available — symptom fields will be empty except basal_temp. This usually means menstruation-functions.js failed to load or hasn\'t finished loading yet. Check the Network tab for a failed/slow request to that file.');
     return [];
   }
@@ -1909,7 +1911,7 @@ class MenstruationGaugeCard extends HTMLElement {
     const isPreMenarche = model.state === 'pre_menarche';
     const isPregnant = Boolean(model.pregnancyInfo?.isPregnant);
     const periodModalContext = this._periodModalContext(iso, model);
-    const symptomConfig = this._symptomConfig(model.state, isPregnant);
+    const symptomConfig = this._symptomConfig(model.state, isPregnant, model.stateObj?.attributes);
     const orderedSymptomConfig = this._applyDashboardCategoryPrefs(symptomConfig, model.stateObj?.attributes?.profile || 'default');
 
     const categoryRows = orderedSymptomConfig.map((cat) => {
@@ -2032,7 +2034,7 @@ class MenstruationGaugeCard extends HTMLElement {
 
     // Collect symptom data from modal inputs
     const symptomData = {};
-    this._symptomConfig(model.state, model.pregnancyInfo?.isPregnant).forEach((cat) => {
+    this._symptomConfig(model.state, model.pregnancyInfo?.isPregnant, model.stateObj?.attributes).forEach((cat) => {
       if (cat.hiddenInModal) {
         return;
       }
@@ -2827,9 +2829,11 @@ class MenstruationGaugeCardEditor extends HTMLElement {
 
   _loadTranslations() {
     const lang = this._lang();
-    if (_mcCycleCardI18n.cache[lang] || _mcCycleCardI18n.loading[lang]) return;
+    // Another card may have started the load already: wait for it too, or this card keeps its English first render.
+    if (_mcCycleCardI18n.cache[lang] || this._i18nWaiting === lang) return;
     if (typeof _mcCycleCardI18n.load !== 'function') return;
-    _mcCycleCardI18n.load(lang).then(() => this._render()).catch(() => {});
+    this._i18nWaiting = lang;
+    _mcCycleCardI18n.load(lang).then(() => { this._lastRenderKey = null; this._render(); }).catch(() => {});
   }
 
   _lang() {

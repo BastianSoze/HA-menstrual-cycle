@@ -1595,5 +1595,20 @@
   "dashboard_po_progesterone": "Progestérone",
   "dashboard_po_lh_surge": "Pic de LH",
   "dashboard_po_lh_surge_ovulation": "Pic de LH (ovulation)",
-  "dashboard_po_curve_note": "La forme de la courbe est typique (pas de valeurs hormonales mesurées) ; l'axe du temps repose sur les données réelles de ton cycle."
+  "dashboard_po_curve_note": "La forme de la courbe est typique (pas de valeurs hormonales mesurées) ; l'axe du temps repose sur les données réelles de ton cycle.",
+  "cat_sex_type": "Type de rapport",
+  "opt_vaginal": "Vaginal",
+  "opt_oral": "Oral",
+  "opt_anal": "Anal",
+  "intimacy_title": "Intimité",
+  "intimacy_days": "Jours avec rapport",
+  "intimacy_per_month": "Moy. par mois",
+  "intimacy_types": "Par type",
+  "intimacy_protection": "Protection",
+  "intimacy_by_month": "Par mois",
+  "intimacy_no_data": "Aucun rapport enregistré sur cette période.",
+  "cat_orgasm": "Orgasme",
+  "opt_orgasm_partner": "Partenaire",
+  "opt_orgasm_self": "Moi",
+  "opt_orgasm_together": "Ensemble"
 }

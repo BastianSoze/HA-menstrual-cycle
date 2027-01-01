@@ -5,8 +5,11 @@
 ### Added
 - **Polish translation:** settings, services, dashboard, cards, notifications, calendar/ICS feed, logbook, doctor report and wall calendar.
 - **Notifications: link to the profile.** Every reminder now carries an "Open profile" button (mobile app) or link (persistent notification) to `/cycle-dashboard?profile=<profile>`, so a missed entry can be logged afterwards. The dashboard panel opens that profile once per link, whatever was selected before. Only added while the dashboard panel is switched on (`tests/dashboard-notification-link.test.js`, `tests/test_notifications.py`).
+- **Kind of sex and orgasm:** two optional multi-choice categories (vaginal/oral/anal; partner/me/together) next to the protected/unprotected choice, offered in adult profiles only. Days with oral sex only no longer count as a conception chance and do not trigger the emergency contraception hint.
+- **Statistics card, section "Intimacy":** days with sex, average per month, and the shares by kind, protection, orgasm and month.
 
 ### Fixed
+- **Cards stayed in English after the first load** when another card had already started loading the translation (every language except English).
 - **Accessibility (axe):** the name of a calendar day button now contains all visible texts of the button (day, cycle day, confidence letter: WCAG 2.5.3), and the rows of the dashboard's history search are named by their visible date and chips (the "Edit …" hint is the tooltip now), the regularity badge of the statistics card has enough contrast in the light and the dark theme (colour mixed with the text colour). Both showed up in the browser check as soon as predicted days were in the shown month (`tests/menstruation-calendar-card.test.js`, `tests/dashboard-history-row-name.test.js`).
 - **CI:** the newest Home Assistant in the Real-HA matrix is 2026.12.2 (was 2026.11.0); the run without a version still gets 2026.10.4 until the test plugin catches up.
 - **Dashboard, "Log today" dialog: end date stuck on today.** The "to" field got its lower bound when the dialog opened (today, equal to its upper bound), so after picking an earlier start date only today could be chosen. The bound now follows the start date; an end date before the new start is cleared (`tests/dashboard-quicklog-end-date.test.js`).

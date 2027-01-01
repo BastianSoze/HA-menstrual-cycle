@@ -1595,5 +1595,20 @@
   "dashboard_po_progesterone": "Progesteron",
   "dashboard_po_lh_surge": "LH-topp",
   "dashboard_po_lh_surge_ovulation": "LH-topp (ägglossning)",
-  "dashboard_po_curve_note": "Kurvans form är typisk (inga uppmätta hormonvärden); tidsaxeln bygger på dina verkliga cykeldata."
+  "dashboard_po_curve_note": "Kurvans form är typisk (inga uppmätta hormonvärden); tidsaxeln bygger på dina verkliga cykeldata.",
+  "cat_sex_type": "Typ av sex",
+  "opt_vaginal": "Vaginalt",
+  "opt_oral": "Oralt",
+  "opt_anal": "Analt",
+  "intimacy_title": "Intimitet",
+  "intimacy_days": "Dagar med sex",
+  "intimacy_per_month": "Snitt per månad",
+  "intimacy_types": "Efter typ",
+  "intimacy_protection": "Skydd",
+  "intimacy_by_month": "Per månad",
+  "intimacy_no_data": "Inget sex loggat under perioden.",
+  "cat_orgasm": "Orgasm",
+  "opt_orgasm_partner": "Partner",
+  "opt_orgasm_self": "Jag",
+  "opt_orgasm_together": "Tillsammans"
 }

@@ -1595,5 +1595,20 @@
   "dashboard_po_progesterone": "Progesteron",
   "dashboard_po_lh_surge": "LH-Anstieg",
   "dashboard_po_lh_surge_ovulation": "LH-Anstieg (Eisprung)",
-  "dashboard_po_curve_note": "Kurvenform ist typisiert (keine gemessenen Hormonwerte), Zeitachse basiert auf deinen echten Zyklusdaten."
+  "dashboard_po_curve_note": "Kurvenform ist typisiert (keine gemessenen Hormonwerte), Zeitachse basiert auf deinen echten Zyklusdaten.",
+  "cat_sex_type": "Art des Sex",
+  "opt_vaginal": "Vaginal",
+  "opt_oral": "Oral",
+  "opt_anal": "Anal",
+  "intimacy_title": "Intimität",
+  "intimacy_days": "Tage mit Sex",
+  "intimacy_per_month": "Ø pro Monat",
+  "intimacy_types": "Nach Art",
+  "intimacy_protection": "Verhütung",
+  "intimacy_by_month": "Nach Monat",
+  "intimacy_no_data": "In diesem Zeitraum kein Sex eingetragen.",
+  "cat_orgasm": "Orgasmus",
+  "opt_orgasm_partner": "Partner",
+  "opt_orgasm_self": "Ich",
+  "opt_orgasm_together": "Gemeinsam"
 }

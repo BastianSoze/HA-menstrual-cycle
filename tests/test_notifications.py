@@ -1376,6 +1376,27 @@ class UnprotectedHintTests(unittest.TestCase):
         runtime = _runtime(noncycle_data={"notified_unprotected": _iso(0)})
         self.assertEqual(self._log({"intercourse": ["unprotected"]}, runtime=runtime).calls, [])
 
+    def test_oral_only_days_do_not_trigger_but_other_kinds_of_sex_do(self) -> None:
+        self.assertEqual(self._log({"intercourse": "unprotected", "sex_type": ["oral"]}).calls, [])
+        for kinds in (["vaginal"], ["oral", "vaginal"], ["anal"]):
+            self.assertEqual(len(self._log({"intercourse": "unprotected", "sex_type": kinds}).calls), 1, kinds)
+        existing = {"date": _iso(0), "intercourse": "unprotected", "sex_type": ["oral"]}
+        self.assertEqual(len(self._log({"sex_type": ["oral", "vaginal"]}, existing=existing).calls), 1)
+
+    def test_kind_of_sex_is_for_adult_profiles_only(self) -> None:
+        for stage in ("pre_menarche", "early_menarche"):
+            runtime = _runtime(symptom_history=[])
+            runtime.onboarding_stage = stage
+            with self.assertRaises(Exception):  # noqa: B017 - HomeAssistantError is a stub here
+                self._log({"sex_type": ["vaginal"]}, runtime=runtime)
+            with self.assertRaises(Exception):  # noqa: B017
+                self._log({"orgasm": ["orgasm_self"]}, runtime=runtime)
+        allowed = sys.modules[f"{_PKG}.model"].sex_type_allowed
+        today = date(2027, 1, 1)
+        self.assertTrue(allowed("early_menarche", "2009-01-01", today))
+        self.assertFalse(allowed("established_cycle", "2009-01-02", today))
+        self.assertTrue(allowed("established_cycle", None, today))
+
     def test_a_day_that_only_had_protected_intercourse_before_can_still_trigger(self) -> None:
         existing = {"date": _iso(0), "intercourse": ["protected"]}
         self.assertEqual(len(self._log({"intercourse": ["unprotected"]}, existing=existing).calls), 1)

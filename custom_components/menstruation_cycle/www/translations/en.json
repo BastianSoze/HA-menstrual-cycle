@@ -1595,5 +1595,20 @@
   "dashboard_po_progesterone": "Progesterone",
   "dashboard_po_lh_surge": "LH surge",
   "dashboard_po_lh_surge_ovulation": "LH surge (ovulation)",
-  "dashboard_po_curve_note": "The curve shape is typical (not measured hormone levels); the time axis is based on your real cycle data."
+  "dashboard_po_curve_note": "The curve shape is typical (not measured hormone levels); the time axis is based on your real cycle data.",
+  "cat_sex_type": "Kind of sex",
+  "opt_vaginal": "Vaginal",
+  "opt_oral": "Oral",
+  "opt_anal": "Anal",
+  "intimacy_title": "Intimacy",
+  "intimacy_days": "Days with sex",
+  "intimacy_per_month": "Avg. per month",
+  "intimacy_types": "By kind",
+  "intimacy_protection": "Protection",
+  "intimacy_by_month": "By month",
+  "intimacy_no_data": "No sex logged in this period.",
+  "cat_orgasm": "Orgasm",
+  "opt_orgasm_partner": "Partner",
+  "opt_orgasm_self": "Me",
+  "opt_orgasm_together": "Together"
 }

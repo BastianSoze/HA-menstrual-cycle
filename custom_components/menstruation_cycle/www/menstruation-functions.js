@@ -356,7 +356,20 @@ function normalizeOptionKey(value) {
  * state, filtered/adjusted for pre-menarche, menopause, and pregnancy
  * contexts. Each entry: { key, icon, multi, options[], ...extras }.
  */
-function getSymptomConfig(state, isPregnant = false) {
+function getSymptomConfig(state, isPregnant = false, attrs = null) {
+  // The kind of sex is offered in adult profiles only; without attributes it is left out.
+  const list = symptomConfigFor(state, isPregnant);
+  return attrs && sexTypeAllowed(attrs) ? list : list.filter((cat) => cat.key !== 'sex_type' && cat.key !== 'orgasm');
+}
+
+// Same rule as sex_type_allowed() in model.py: 18+ by the birth date; without one, not in pre/early menarche.
+function sexTypeAllowed(attrs) {
+  const age = attrs?.age_at_tracking;
+  if (Number.isInteger(age)) return age >= 18;
+  return !['pre_menarche', 'early_menarche'].includes(String(attrs?.onboarding_stage || ''));
+}
+
+function symptomConfigFor(state, isPregnant) {
   const pregnant = isPregnant || String(state || '') === 'pregnant';
   const all = [
     { key: 'bleeding_strength', icon: 'mdi:water-opacity', multi: false, options: ['none', 'light', 'medium', 'heavy', 'very_heavy'] },
@@ -371,6 +384,8 @@ function getSymptomConfig(state, isPregnant = false) {
     { key: 'cervix_position', icon: 'mdi:grid', multi: false, options: ['cervix_high', 'cervix_mid', 'cervix_low'], renderAs: 'cervix-grid' },
     { key: 'cervix_texture', icon: 'mdi:grid', multi: false, options: ['firm', 'soft', 'open'], hiddenInModal: true },
     { key: 'intercourse', icon: 'mdi:heart', multi: false, options: ['protected', 'unprotected'] },
+    { key: 'sex_type', icon: 'mdi:heart-multiple', multi: true, options: ['vaginal', 'oral', 'anal'] },
+    { key: 'orgasm', icon: 'mdi:creation', multi: true, options: ['orgasm_partner', 'orgasm_self', 'orgasm_together'] },
     { key: 'libido', icon: 'mdi:heart-pulse', multi: false, options: ['libido_low', 'normal', 'libido_high'] },
     { key: 'pain', icon: 'mdi:emoticon-sad-outline', multi: true, options: ['mittelschmerz', 'cramps', 'tender_breasts', 'headache', 'migraine', 'lower_back', 'vulva'] },
     { key: 'test', icon: 'mdi:test-tube', multi: true, options: ['positive_ovulation', 'negative_ovulation', 'positive_pregnancy', 'negative_pregnancy'] },
@@ -435,7 +450,7 @@ function getSymptomConfig(state, isPregnant = false) {
     // aenderungen, Energielosigkeit und Schlafstoerungen sind allesamt
     // gaengige Wechseljahres-Themen (aehnliche Begruendung wie zuvor bei
     // hot_flashes/vulva_vagina).
-    const allowed = new Set(['spotting', 'smell', 'discharge', 'hygiene', 'cervical_mucus', 'cervix_position', 'cervix_texture', 'intercourse', 'libido', 'pain', 'test', 'training_intensity', 'contraception_method', 'breast', 'digestion', 'vulva_vagina', 'hot_flashes', 'urinary', 'appointments', 'skin', 'energy_level', 'sleep_quality', 'medication']);
+    const allowed = new Set(['spotting', 'smell', 'discharge', 'hygiene', 'cervical_mucus', 'cervix_position', 'cervix_texture', 'intercourse', 'sex_type', 'orgasm', 'libido', 'pain', 'test', 'training_intensity', 'contraception_method', 'breast', 'digestion', 'vulva_vagina', 'hot_flashes', 'urinary', 'appointments', 'skin', 'energy_level', 'sleep_quality', 'medication']);
     return all.filter((cat) => allowed.has(cat.key));
   }
   if (pregnant) {
@@ -855,7 +870,7 @@ function attributesWithFullHistory(hass, stateObj, onUpdate, days = 180, forceSy
       type: 'call_service',
       domain: 'menstruation_cycle',
       service: 'get_full_history',
-      service_data: { profile, days },
+      service_data: { profile, days: Math.max(days, 365) }, // shared by all cards; the statistics go back 12 months
       return_response: true,
     }).then((result) => {
       const response = result?.response;
@@ -957,6 +972,7 @@ const MenstruationFunctions = {
   periodWindowText,
   normalizeOptionKey,
   getSymptomConfig,
+  sexTypeAllowed,
   fetchFreshSymptomData,
   attributesWithFullHistory,
   fullHistoryVersion,

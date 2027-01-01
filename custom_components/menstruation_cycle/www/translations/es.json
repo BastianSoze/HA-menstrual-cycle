@@ -1595,5 +1595,20 @@
   "dashboard_po_progesterone": "Progesterona",
   "dashboard_po_lh_surge": "Pico de LH",
   "dashboard_po_lh_surge_ovulation": "Pico de LH (ovulación)",
-  "dashboard_po_curve_note": "La forma de la curva es típica (no son valores hormonales medidos); el eje de tiempo se basa en los datos reales de tu ciclo."
+  "dashboard_po_curve_note": "La forma de la curva es típica (no son valores hormonales medidos); el eje de tiempo se basa en los datos reales de tu ciclo.",
+  "cat_sex_type": "Tipo de sexo",
+  "opt_vaginal": "Vaginal",
+  "opt_oral": "Oral",
+  "opt_anal": "Anal",
+  "intimacy_title": "Intimidad",
+  "intimacy_days": "Días con sexo",
+  "intimacy_per_month": "Media por mes",
+  "intimacy_types": "Por tipo",
+  "intimacy_protection": "Protección",
+  "intimacy_by_month": "Por mes",
+  "intimacy_no_data": "Sin relaciones registradas en este periodo.",
+  "cat_orgasm": "Orgasmo",
+  "opt_orgasm_partner": "Pareja",
+  "opt_orgasm_self": "Yo",
+  "opt_orgasm_together": "Juntos"
 }

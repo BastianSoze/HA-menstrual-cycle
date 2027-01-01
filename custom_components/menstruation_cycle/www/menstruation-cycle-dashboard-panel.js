@@ -705,7 +705,7 @@
   // Keep in sync if a category is added/removed in menstruation-functions.js.
   const CATEGORY_KEYS = [
     'bleeding_strength', 'clots', 'clot_size', 'bleeding_type', 'spotting', 'smell',
-    'discharge', 'hygiene', 'cervical_mucus', 'cervix_position', 'intercourse', 'libido',
+    'discharge', 'hygiene', 'cervical_mucus', 'cervix_position', 'intercourse', 'sex_type', 'orgasm', 'libido',
     'pain', 'test', 'training_intensity', 'contraception_method', 'breast', 'digestion',
     'vulva_vagina', 'hot_flashes', 'urinary', 'appointments', 'skin', 'energy_level',
     'sleep_quality', 'medication', 'pregnancy_symptoms',
@@ -4319,7 +4319,7 @@
       const attrs = stateObj?.attributes || {};
       const mode = this._resolveContentMode(stateObj);
       const isPregnant = mode === 'pregnancy';
-      const fields = window.MenstruationFunctions ? window.MenstruationFunctions.getSymptomConfig(mode, isPregnant) : [];
+      const fields = window.MenstruationFunctions ? window.MenstruationFunctions.getSymptomConfig(mode, isPregnant, attrs) : [];
       if (!window.MenstruationFunctions) {
         console.warn('[menstruation-cycle-dashboard-panel] window.MenstruationFunctions is not available — the quick-log modal will show no symptom fields. This usually means menstruation-functions.js failed to load or hasn\'t finished loading yet. Check the Network tab for a failed/slow request to that file.');
       }
@@ -7898,7 +7898,7 @@
       if (!window.MenstruationFunctions) return [];
       const mode = this._resolveContentMode(stateObj);
       const hidden = this._prefs?.categoryVisibility || {};
-      return window.MenstruationFunctions.getSymptomConfig(mode, mode === 'pregnancy')
+      return window.MenstruationFunctions.getSymptomConfig(mode, mode === 'pregnancy', stateObj?.attributes)
         .filter((cat) => !cat.hiddenInModal && hidden[cat.key] !== false)
         .map((cat) => {
           const prefixed = this._t(`cat_${cat.key}`);
@@ -8736,7 +8736,7 @@
       // widget list above, for the quick-log modal's symptom categories.
       const catMode = this._resolveContentMode(stateObj);
       const categoryFields = window.MenstruationFunctions
-        ? window.MenstruationFunctions.getSymptomConfig(catMode, catMode === 'pregnancy').filter((cat) => !cat.hiddenInModal)
+        ? window.MenstruationFunctions.getSymptomConfig(catMode, catMode === 'pregnancy', stateObj?.attributes).filter((cat) => !cat.hiddenInModal)
         : [];
       const categoryByKey = {};
       categoryFields.forEach((cat) => { categoryByKey[cat.key] = cat; });

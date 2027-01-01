@@ -51,7 +51,7 @@ const state = (attributes, stamp = 't1') => ({ attributes: { profile: `p${n}`, .
   await flush();
   assert.strictEqual(updates, 1);
   assert.strictEqual(mf.fullHistoryVersion(st), 1);
-  assert.deepStrictEqual(hass.calls[0].service_data, { profile: `p${n}`, days: 180 });
+  assert.deepStrictEqual(hass.calls[0].service_data, { profile: `p${n}`, days: 365 });
   assert.strictEqual(hass.calls[0].service, 'get_full_history');
   const filled = mf.attributesWithFullHistory(hass, st, () => {});
   assert.deepStrictEqual(filled.symptom_history, RESPONSE.symptom_history);

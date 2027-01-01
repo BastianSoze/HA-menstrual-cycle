@@ -35,7 +35,9 @@ from .const import (
     ONBOARDING_STAGES,
     STATE_FERTILE,
     SYMPTOM_CONTRACEPTION_METHOD,
+    SEX_TYPE_MIN_AGE,
     SYMPTOM_MULTI_VALUE_KEYS,
+    SYMPTOM_SEX_TYPE,
     SYMPTOM_SINGLE_VALUE_KEYS,
     STATE_MENARCHE,
     STATE_MENOPAUSE,
@@ -1539,6 +1541,20 @@ def _entry_value_set(entry: dict[str, Any], key: str) -> set[str]:
     return normalized
 
 
+def only_oral_sex(entry: dict[str, Any] | None) -> bool:
+    """True when the day's logged kind of sex is oral only: no pregnancy is possible from it, so "unprotected" does not count."""
+    return _entry_value_set(entry or {}, SYMPTOM_SEX_TYPE) == {"oral"}
+
+
+def sex_type_allowed(stage: str | None, birth_date: str | None, today: date) -> bool:
+    """The kind of sex can be logged in adult profiles only: never under 18 by the birth date; without one, not in pre/early menarche."""
+    try:
+        born = date.fromisoformat(str(birth_date))
+    except ValueError:
+        return stage not in ("pre_menarche", "early_menarche")
+    return today.year - born.year - ((today.month, today.day) < (born.month, born.day)) >= SEX_TYPE_MIN_AGE
+
+
 def compute_cycle_conception_likelihood(
     history: list[str],
     symptom_history: list[dict[str, Any]],
@@ -1614,7 +1630,7 @@ def compute_cycle_conception_likelihood(
 
     for entry in cycle_symptoms:
         entry_date = date.fromisoformat(entry["date"])
-        intercourse_values = _entry_value_set(entry, "intercourse")
+        intercourse_values = set() if only_oral_sex(entry) else _entry_value_set(entry, "intercourse")
         test_values = _entry_value_set(entry, "test")
 
         if "unprotected" in intercourse_values:

@@ -83,9 +83,11 @@ class MenstruationProductInventoryCard extends HTMLElement {
 
   _loadTranslations() {
     const lang = this._lang();
-    if (_mcInventoryCardI18n.cache[lang] || _mcInventoryCardI18n.loading[lang]) return;
+    // Another card may have started the load already: wait for it too, or this card keeps its English first render.
+    if (_mcInventoryCardI18n.cache[lang] || this._i18nWaiting === lang) return;
     if (typeof _mcInventoryCardI18n.load !== 'function') return;
-    _mcInventoryCardI18n.load(lang).then(() => this._render()).catch(() => {});
+    this._i18nWaiting = lang;
+    _mcInventoryCardI18n.load(lang).then(() => { this._lastRenderKey = null; this._render(); }).catch(() => {});
   }
 
   _lang() {

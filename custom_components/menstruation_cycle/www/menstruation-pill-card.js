@@ -68,7 +68,8 @@ class MenstruationPillCard extends HTMLElement {
   set hass(hass) {
     this._hass = hass;
     const lang = this._lang();
-    if (!_mcPillI18n.cache[lang] && !_mcPillI18n.loading[lang] && typeof _mcPillI18n.load === 'function') {
+    if (!_mcPillI18n.cache[lang] && this._i18nWaiting !== lang && typeof _mcPillI18n.load === 'function') {
+      this._i18nWaiting = lang;
       _mcPillI18n.load(lang).then(() => this._render()).catch(() => {});
     }
     const signature = JSON.stringify(hass?.states?.[this._config?.entity]?.attributes?.pill_pack ?? null) + lang;
