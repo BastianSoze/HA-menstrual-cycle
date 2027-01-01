@@ -1509,7 +1509,7 @@ class MenstruationCalendarCard extends HTMLElement {
       const visibleText = [
         day,
         this._config?.show_cycle_day_numbers && Number.isFinite(st.cycleDay) ? st.cycleDay : '',
-        isPredictedDay ? (confidenceLevel === 'high' ? 'H' : confidenceLevel === 'medium' ? 'M' : 'L') : '',
+        isPredictedDay ? this._t(`confidence_letter_${confidenceLevel === 'high' || confidenceLevel === 'medium' ? confidenceLevel : 'low'}`) : '',
       ].filter((part) => part !== '').join(' ');
       items.push(`
         <button
