@@ -9,6 +9,7 @@
 - **Statistics card, section "Intimacy":** days with sex, average per month, and the shares by kind, protection, orgasm and month.
 
 ### Fixed
+- **Calendar card:** the confidence letter on predicted days follows the language and is explained in the legend; the year overview uses the language's month names and starts the week on Monday except in English.
 - **Cards stayed in English after the first load** when another card had already started loading the translation (every language except English).
 - **Accessibility (axe):** the name of a calendar day button now contains all visible texts of the button (day, cycle day, confidence letter: WCAG 2.5.3), and the rows of the dashboard's history search are named by their visible date and chips (the "Edit …" hint is the tooltip now), the regularity badge of the statistics card has enough contrast in the light and the dark theme (colour mixed with the text colour). Both showed up in the browser check as soon as predicted days were in the shown month (`tests/menstruation-calendar-card.test.js`, `tests/dashboard-history-row-name.test.js`).
 - **CI:** the newest Home Assistant in the Real-HA matrix is 2026.12.2 (was 2026.11.0); the run without a version still gets 2026.10.4 until the test plugin catches up.

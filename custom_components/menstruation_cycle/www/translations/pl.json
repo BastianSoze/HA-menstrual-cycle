@@ -1610,5 +1610,8 @@
   "cat_orgasm": "Orgazm",
   "opt_orgasm_partner": "Partner",
   "opt_orgasm_self": "Ja",
-  "opt_orgasm_together": "Razem"
+  "opt_orgasm_together": "Razem",
+  "confidence_letter_high": "W",
+  "confidence_letter_medium": "Ś",
+  "confidence_letter_low": "N"
 }

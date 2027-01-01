@@ -1610,5 +1610,8 @@
   "cat_orgasm": "Orgasm",
   "opt_orgasm_partner": "Partner",
   "opt_orgasm_self": "Me",
-  "opt_orgasm_together": "Together"
+  "opt_orgasm_together": "Together",
+  "confidence_letter_high": "H",
+  "confidence_letter_medium": "M",
+  "confidence_letter_low": "L"
 }

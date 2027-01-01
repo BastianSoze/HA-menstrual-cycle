@@ -1610,5 +1610,8 @@
   "cat_orgasm": "Orgasmo",
   "opt_orgasm_partner": "Pareja",
   "opt_orgasm_self": "Yo",
-  "opt_orgasm_together": "Juntos"
+  "opt_orgasm_together": "Juntos",
+  "confidence_letter_high": "A",
+  "confidence_letter_medium": "M",
+  "confidence_letter_low": "B"
 }
